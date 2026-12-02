@@ -27,6 +27,7 @@
 
 一个零依赖的静态页，把字体包里的说明、演示、预览图整合到一起：
 
+0. **首屏** — 玻璃面板里的七元素环形轨道，核心字形自动轮播
 1. **字形总览** — 七元素卡片，点击复制字符
 2. **排版试用台** — 可编辑文字、字号、元素色、PUA 切换、辉光，实时预览
 3. **码位与参数** — 码位对照表 + 字体度量说明
@@ -40,6 +41,7 @@ znysttf/
 ├── index.html              页面结构
 ├── style.css               样式（暗色 + 元素色 + 玻璃质感）
 ├── script.js               交互（字形卡、试用台、Tabs、复制）
+├── liquid-glass.js         液态玻璃折射模块（Canvas 位移贴图 → SVG filter）
 ├── README.md
 └── assets/
     ├── fonts/
@@ -48,6 +50,14 @@ znysttf/
     ├── img/preview.png      七元素字形总览
     └── 原字体说明.md         原字体包说明（码位、参数、构建脚本）
 ```
+
+## 界面：苹果液态玻璃
+
+界面参考 [xiaojiaenen/liquid-glass](https://github.com/xiaojiaenen/liquid-glass)（MIT）重做：
+
+- `liquid-glass.js` 把该库的核心算法移植为原生 JS，不引入 React —— 按斯涅尔折射算出圆角矩形位移图，铺成 RGBA 位移贴图 + 镜面高光贴图，注入隐藏 `<svg><filter>`，再给元素挂 `backdrop-filter: url(#id)`；`pill / control / card / panel` 四档预设沿用其 φ=1.618 比例。
+- 出于合成性能考虑，只对导航胶囊、首屏面板等 7 个大块做真实折射，其余元素走 `blur + saturate + 顶部高光` 的毛玻璃降级，视觉一致但不吃 GPU。
+- 配色改为 iOS 系统色（#0a84ff / #bf5af2 / #ff9f0a / #40c8e0 …）+ 弹簧曲线，背景是 5 团缓慢漂移的彩色光斑和一层颗粒噪点。
 
 ## 本地预览
 

@@ -50,7 +50,7 @@ async function copyText(text, msg = "已复制") {
   ELEMENTS.forEach((el, i) => {
     const angle = (360 / ELEMENTS.length) * i - 90;
     const rad = (angle * Math.PI) / 180;
-    const radius = 46; // 百分比，相对容器
+    const radius = 40; // 百分比，相对容器
     const chip = document.createElement("span");
     chip.className = "chip";
     chip.textContent = el.cn;
@@ -86,7 +86,8 @@ async function copyText(text, msg = "已复制") {
   ELEMENTS.forEach((el) => {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "glyph-card reveal";
+    card.className = "glyph-card glass";
+    card.dataset.glass = "control";
     card.style.setProperty("--c", el.color);
     card.style.setProperty("--glow", `${el.color}55`);
     card.innerHTML = `
@@ -228,7 +229,7 @@ async function copyText(text, msg = "已复制") {
 
   btnCopy.addEventListener("click", () => copyText(stage.textContent, "已复制预览文字"));
 
-  stage.style.color = "#EF7938";
+  stage.style.color = "#ff9f0a";
   stage.classList.add("glow-on");
   renderStage();
   $$("button", swatches)[5].classList.add("is-active");
@@ -259,26 +260,34 @@ $$(".copy-code").forEach((btn) => {
   });
 });
 
-/* ── 滚动入场 ── */
-(function reveal() {
-  const items = $$(".reveal, .section-head, .console, .table-card, .spec-side, .files, .faq, .tabs, .preview-figure");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("in"));
-    return;
-  }
-  items.forEach((el) => el.classList.add("reveal"));
+/* ── 底部 Dock 滚动高亮 ── */
+(function dockSpy() {
+  const links = $$(".dock a");
+  if (!links.length) return;
+  const sections = links
+    .map((a) => document.getElementById(a.dataset.sec))
+    .filter(Boolean);
+
+  const setActive = (id) => {
+    links.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === id));
+  };
+
+  if (!("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
+      entries.forEach((e) => {
+        if (e.isIntersecting) setActive(e.target.id);
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { rootMargin: "-45% 0px -45% 0px" }
   );
-  items.forEach((el) => io.observe(el));
+  sections.forEach((s) => io.observe(s));
 })();
+
+/* ── 液态玻璃：为 [data-glass] 生成折射贴图 ── */
+if (window.LiquidGlass) {
+  window.LiquidGlass.init();
+}
 
 /* ── 字体就绪 ── */
 if (document.fonts && document.fonts.ready) {

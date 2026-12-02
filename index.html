@@ -5,28 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>原神元素图标字体 · znysttf</title>
 <meta name="description" content="把火、冰、水、风、岩、雷、草七个汉字直接变成原神元素图标：一套双码位的元素图标字体，含 TTF、网页版 WOFF2、在线试用与接入代码。">
-<meta name="theme-color" content="#0b0f17">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="aurora aurora-a"></div>
-<div class="aurora aurora-b"></div>
-<div class="aurora aurora-c"></div>
+<!-- 背景：让玻璃有东西可以折射 -->
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+  <span class="blob b5"></span>
+  <div class="bg-grain"></div>
+</div>
 
+<!-- 顶部导航：悬浮玻璃胶囊 -->
 <header class="nav">
-  <a class="brand" href="#top">
-    <span class="brand-mark" aria-hidden="true">火</span>
-    <span class="brand-text">znysttf<em>元素图标字体</em></span>
-  </a>
-  <nav class="nav-links" aria-label="页面导航">
-    <a href="#glyphs">字形</a>
-    <a href="#playground">试用</a>
-    <a href="#spec">规范</a>
-    <a href="#usage">接入</a>
-    <a href="#download">下载</a>
-  </nav>
-  <a class="nav-cta" href="https://github.com/Chinaapps/znysttf" target="_blank" rel="noopener">GitHub</a>
+  <div class="nav-inner glass" data-glass="pill">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">火</span>
+      <span class="brand-text">znysttf<em>元素图标字体</em></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#glyphs">字形</a>
+      <a href="#playground">试用</a>
+      <a href="#spec">规范</a>
+      <a href="#usage">接入</a>
+      <a href="#download">下载</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/Chinaapps/znysttf" target="_blank" rel="noopener">GitHub</a>
+  </div>
 </header>
 
 <main id="top">
@@ -37,15 +46,15 @@
       <span class="eyebrow"><i></i>Genshin Element Icon Font · v1.0</span>
       <h1>
         <span class="h1-line">把「<span class="h1-ele"><i style="color:#EF7938">火</i><i style="color:#9FD6E3">冰</i><i style="color:#4CC2F1">水</i><i style="color:#74C2A8">风</i><i style="color:#FAB632">岩</i><i style="color:#AF8EC1">雷</i><i style="color:#A5C83B">草</i></span>」</span>
-        <span class="h1-line grad">直接变成元素图标</span>
+        <span class="h1-line h1-sub">直接变成元素图标</span>
       </h1>
       <p class="lede">
         在完整中文字体 <code>zh-cn.ttf</code> 里并入 7 个元素字形：打「火」出火元素，其余汉字照旧正常显示。
         汉字码位与 PUA 私用区 <code>U+E000–U+E006</code> 共用同一轮廓——正文安全，标题可换色。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#download">获取字体 <span>↓</span></a>
-        <a class="btn btn-ghost" href="#playground">在线试用</a>
+        <a class="btn btn-primary" href="#download">获取字体 <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost glass" data-glass="pill" href="#playground">在线试用</a>
       </div>
       <ul class="badges">
         <li>7 个元素字形</li>
@@ -55,11 +64,16 @@
       </ul>
     </div>
 
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hero-ring r1"></div>
-      <div class="hero-ring r2"></div>
-      <div class="hero-core" id="heroCore">火</div>
-      <div class="orbit" id="orbit"></div>
+    <div class="hero-panel glass" data-glass="panel" aria-hidden="true">
+      <div class="hero-stage">
+        <div class="hero-ring r1"></div>
+        <div class="hero-ring r2"></div>
+        <div class="hero-core" id="heroCore">火</div>
+        <div class="orbit" id="orbit"></div>
+      </div>
+      <div class="hero-panel-foot">
+        <span>live refraction</span><span>φ 1.618</span>
+      </div>
     </div>
   </section>
 
@@ -73,7 +87,7 @@
       <p class="section-note">点卡片复制字符 · 悬停看元素色</p>
     </div>
     <div class="glyph-grid" id="glyphGrid"></div>
-    <div class="align-strip">
+    <div class="align-strip glass" data-glass="card">
       <span class="align-label">基线对齐</span>
       <p class="align-sample">火 与 冰 相遇 → 融化，风 吹散 雷 。</p>
       <span class="align-note">全角 1000 单位 · 主体高 780 · 底边距基线 30</span>
@@ -90,7 +104,7 @@
       <p class="section-note">文字可编辑，参数实时生效</p>
     </div>
 
-    <div class="console">
+    <div class="console glass" data-glass="panel">
       <div class="console-bar">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
         <span class="console-title">live preview</span>
@@ -116,10 +130,12 @@
         </label>
         <label class="ctl ctl-switch">
           <input type="checkbox" id="pua">
-          <span>PUA 码位（不破坏原文）</span>
+          <span class="switch" aria-hidden="true"></span>
+          <span>PUA 码位</span>
         </label>
         <label class="ctl ctl-switch">
           <input type="checkbox" id="glow" checked>
+          <span class="switch" aria-hidden="true"></span>
           <span>元素辉光</span>
         </label>
       </div>
@@ -132,7 +148,7 @@
       </div>
 
       <div class="console-foot">
-        <span id="charInfo">字符 19 · 码位 19</span>
+        <span id="charInfo">字符 19 · 元素 4</span>
         <button class="mini-btn" id="btnCopyStage" type="button">复制预览文字</button>
       </div>
     </div>
@@ -149,23 +165,23 @@
     </div>
 
     <div class="spec-layout">
-      <div class="table-card">
+      <div class="table-card glass" data-glass="card">
         <table class="map">
           <thead>
-            <tr><th>元素</th><th>字符</th><th>原码位</th><th>PUA</th><th>官方色</th></tr>
+            <tr><th>字形</th><th>元素</th><th>原码位</th><th>PUA</th><th>官方色</th></tr>
           </thead>
           <tbody id="mapBody"></tbody>
         </table>
       </div>
 
       <div class="spec-side">
-        <ul class="metrics">
+        <ul class="metrics glass" data-glass="card">
           <li><b>1000</b><span>unitsPerEm，与基础字体一致</span></li>
           <li><b>1000</b><span>字形宽度，全角，可排在中文行里</span></li>
           <li><b>780</b><span>图形主体高度，视觉高度与汉字对齐</span></li>
           <li><b>≤0.4</b><span>cu2qu 三次转二次曲线误差（单位）</span></li>
         </ul>
-        <div class="note-card">
+        <div class="note-card glass" data-glass="card">
           <h3>两套码位怎么选</h3>
           <p><strong>直接用汉字</strong>：改文字颜色图标就跟着变色，适合标题、卡面、徽章。</p>
           <p><strong>用 PUA <code>U+E000–U+E006</code></strong>：正文里的「火」保持是汉字，不会被输入法或换字体顶掉。</p>
@@ -173,7 +189,7 @@
       </div>
     </div>
 
-    <figure class="preview-figure">
+    <figure class="preview-figure glass" data-glass="card">
       <img src="assets/img/preview.png" alt="七元素字形总览：风、岩、雷、草、水、火、冰七个元素图标与对应码位" loading="lazy">
       <figcaption>七元素字形总览 · 原字体包预览图</figcaption>
     </figure>
@@ -189,15 +205,15 @@
       <p class="section-note">网页 / 桌面 / 移动端</p>
     </div>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs glass" data-glass="pill" role="tablist">
       <button class="tab is-active" role="tab" data-tab="web" aria-selected="true">网页</button>
-      <button class="tab" role="tab" data-tab="desktop" aria-selected="false">Windows / macOS</button>
-      <button class="tab" role="tab" data-tab="mobile" aria-selected="false">Android / iOS</button>
+      <button class="tab" role="tab" data-tab="desktop" aria-selected="false">桌面端</button>
+      <button class="tab" role="tab" data-tab="mobile" aria-selected="false">移动端</button>
       <button class="tab" role="tab" data-tab="js" aria-selected="false">JS 转 PUA</button>
     </div>
 
     <div class="tab-panels">
-      <div class="code-card is-active" data-panel="web">
+      <div class="code-card glass is-active" data-glass="card" data-panel="web">
         <div class="code-head"><span>CSS + HTML</span><button class="mini-btn copy-code" type="button">复制</button></div>
 <pre><code>@font-face {
   font-family: "YuansuElementIcons";
@@ -213,14 +229,14 @@
 &lt;span class="icon"&gt;火&lt;/span&gt;</code></pre>
       </div>
 
-      <div class="code-card" data-panel="desktop">
+      <div class="code-card glass" data-glass="card" data-panel="desktop">
         <div class="code-head"><span>安装</span><button class="mini-btn copy-code" type="button">复制</button></div>
 <pre><code>1. 双击 元素图标字体.ttf → 安装
 2. Word / PPT / PS / 剪映 里选择字体「元素图标字体」
 3. 输入 火 冰 水 风 岩 雷 草 即可得到图标</code></pre>
       </div>
 
-      <div class="code-card" data-panel="mobile">
+      <div class="code-card glass" data-glass="card" data-panel="mobile">
         <div class="code-head"><span>移动端</span><button class="mini-btn copy-code" type="button">复制</button></div>
 <pre><code>Android：把 ttf 放进 /sdcard/Fonts/
          或用 MiSans 字体重命名 / Magisk 字体模块替换
@@ -228,7 +244,7 @@
 iOS：用 AnyFont 安装 ttf 描述文件，再到 设置 → 通用 → 字体 启用</code></pre>
       </div>
 
-      <div class="code-card" data-panel="js">
+      <div class="code-card glass" data-glass="card" data-panel="js">
         <div class="code-head"><span>把汉字批量换成 PUA</span><button class="mini-btn copy-code" type="button">复制</button></div>
 <pre><code>const MAP = { 风: 0xE000, 岩: 0xE001, 雷: 0xE002, 草: 0xE003,
               水: 0xE004, 火: 0xE005, 冰: 0xE006 };
@@ -253,7 +269,7 @@ toPua("火 与 冰 相遇");  // → 私用区字符，原文可保留</code></p
     </div>
 
     <div class="files">
-      <a class="file" href="assets/fonts/元素图标字体.ttf" download>
+      <a class="file glass" data-glass="control" href="assets/fonts/元素图标字体.ttf" download>
         <span class="file-kind">TTF</span>
         <div>
           <h3>元素图标字体.ttf</h3>
@@ -261,7 +277,7 @@ toPua("火 与 冰 相遇");  // → 私用区字符，原文可保留</code></p
         </div>
         <span class="file-size">11 MB</span>
       </a>
-      <a class="file" href="assets/fonts/元素图标字体-网页版.woff2" download>
+      <a class="file glass" data-glass="control" href="assets/fonts/元素图标字体-网页版.woff2" download>
         <span class="file-kind">WOFF2</span>
         <div>
           <h3>元素图标字体-网页版.woff2</h3>
@@ -269,15 +285,15 @@ toPua("火 与 冰 相遇");  // → 私用区字符，原文可保留</code></p
         </div>
         <span class="file-size">18 KB</span>
       </a>
-      <a class="file" href="assets/img/preview.png" download>
+      <a class="file glass" data-glass="control" href="assets/img/preview.png" download>
         <span class="file-kind">PNG</span>
         <div>
           <h3>预览.png</h3>
           <p>七元素字形总览图与排版示例</p>
         </div>
-        <span class="file-size">图</span>
+        <span class="file-size">图片</span>
       </a>
-      <a class="file" href="assets/原字体说明.md" download>
+      <a class="file glass" data-glass="control" href="assets/原字体说明.md" download>
         <span class="file-kind">MD</span>
         <div>
           <h3>原字体说明.md</h3>
@@ -287,7 +303,7 @@ toPua("火 与 冰 相遇");  // → 私用区字符，原文可保留</code></p
       </a>
     </div>
 
-    <div class="faq">
+    <div class="faq glass" data-glass="card">
       <details>
         <summary>为什么网页版只有 18 KB？</summary>
         <p>网页版做了子集：只保留 <code>U+E000–U+E006</code> 与演示用字符，图标码位完全一致，正文汉字交给系统字体回退。</p>
@@ -317,10 +333,20 @@ toPua("火 与 冰 相遇");  // → 私用区字符，原文可保留</code></p
     <span class="sep">/</span>
     <a href="#top">回到顶部</a>
   </div>
-  <p class="footer-note">非官方二创，原神及相关素材版权归米哈游所有。</p>
+  <p class="footer-note">非官方二创，原神及相关素材版权归米哈游所有 · 界面液态玻璃效果移植自 xiaojiaenen/liquid-glass（MIT）</p>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- 底部 Dock -->
+<nav class="dock glass" data-glass="pill" aria-label="区块快捷导航">
+  <a href="#glyphs" data-sec="glyphs" aria-label="字形"><i style="color:#74C2A8">风</i><span>字形</span></a>
+  <a href="#playground" data-sec="playground" aria-label="试用"><i style="color:#EF7938">火</i><span>试用</span></a>
+  <a href="#spec" data-sec="spec" aria-label="规范"><i style="color:#FAB632">岩</i><span>规范</span></a>
+  <a href="#usage" data-sec="usage" aria-label="接入"><i style="color:#AF8EC1">雷</i><span>接入</span></a>
+  <a href="#download" data-sec="download" aria-label="下载"><i style="color:#9FD6E3">冰</i><span>下载</span></a>
+</nav>
+
+<div class="toast glass" id="toast" data-glass="pill" role="status" aria-live="polite"></div>
+<script src="liquid-glass.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
